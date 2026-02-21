@@ -1,0 +1,334 @@
+:root {
+  --bg-sidebar: #ffffff;
+  --bg-main: #f8f9fa;
+  --primary-gold: #c5a059;
+  --secondary-gold: #d4af37;
+  --text-main: #1a1a1a;
+  --text-muted: #666666;
+  --white: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(197, 160, 89, 0.2);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.05);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  display: flex;
+  background: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 280px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--glass-border);
+  height: 100vh;
+  position: fixed;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.brand {
+  text-align: left;
+  margin-bottom: 50px;
+  padding-left: 15px;
+}
+
+.brand h2.logo {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  background: linear-gradient(45deg, var(--primary-gold), var(--secondary-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand p {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  margin-bottom: 15px;
+}
+
+.view-site-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--primary-gold);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 15px;
+  background: rgba(197, 160, 89, 0.08);
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+.view-site-link:hover {
+  background: var(--primary-gold);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  margin-bottom: 10px;
+}
+
+.sidebar ul li a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-radius: 12px;
+  transition: var(--transition);
+  font-size: 15px;
+}
+
+.sidebar ul li a i {
+  width: 20px;
+  font-size: 18px;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+  background: rgba(197, 160, 89, 0.08);
+  color: var(--primary-gold);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  margin-left: 280px;
+  padding: 60px;
+  width: calc(100% - 280px);
+}
+
+.header {
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 32px;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.header p {
+  color: var(--text-muted);
+}
+
+/* DASHBOARD CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.card {
+  background: var(--white);
+  padding: 25px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--glass-border);
+}
+
+.card-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(197, 160, 89, 0.1);
+  color: var(--primary-gold);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.card-info h3 {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-info span {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main);
+  font-family: 'Outfit', sans-serif;
+}
+
+/* SECTIONS */
+section {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+  margin-top: 40px;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+section h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 24px;
+  color: var(--text-main);
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* FORMS */
+input, textarea {
+  width: 100%;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  background: #fcfcfc;
+  font-size: 15px;
+  transition: var(--transition);
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary-gold);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.05);
+}
+
+textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+input[type="file"] {
+  padding: 12px;
+  background: #f8f9fa;
+  border: 1px dashed #ced4da;
+  cursor: pointer;
+}
+
+small {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-style: italic;
+}
+
+button {
+  background: linear-gradient(45deg, var(--primary-gold), var(--secondary-gold));
+  color: var(--white);
+  padding: 15px 30px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  transition: var(--transition);
+  box-shadow: 0 8px 20px rgba(197, 160, 89, 0.2);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(197, 160, 89, 0.3);
+}
+
+/* ITEM LISTS */
+.item {
+  margin-top: 15px;
+  padding: 20px;
+  background: #fcfcfc;
+  border: 1px solid #f0f0f0;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+}
+
+.item:hover {
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--glass-border);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 80px;
+    padding: 40px 10px;
+  }
+  .brand p, .sidebar ul li a span {
+    display: none;
+  }
+  .sidebar ul li a {
+    justify-content: center;
+    padding: 15px;
+  }
+  .main-content {
+    margin-left: 80px;
+    width: calc(100% - 80px);
+    padding: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 20px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    margin-bottom: 0;
+  }
+  .sidebar ul {
+    display: none; /* In a real app, you'd add a hamburger menu */
+  }
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 30px 20px;
+  }
+}

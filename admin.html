@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Binod Sharma | Admin Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="brand">
+    <h2 class="logo">Binod Sharma</h2>
+    <p>Admin Core</p>
+    <a href="indext.html" class="view-site-link"><i class="fas fa-external-link-alt"></i> View Website</a>
+  </div>
+  <ul>
+    <li><a href="#dashboard" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+    <li><a href="#posts"><i class="fas fa-newspaper"></i> Posts</a></li>
+    <li><a href="#videos"><i class="fas fa-video"></i> Videos</a></li>
+    <li><a href="#events"><i class="fas fa-calendar-alt"></i> Events</a></li>
+    <li><a href="#upcoming"><i class="fas fa-calendar-check"></i> Upcoming Events</a></li>
+    <li><a href="#training"><i class="fas fa-graduation-cap"></i> Training</a></li>
+    <li><a href="#work"><i class="fas fa-briefcase"></i> We Work</a></li>
+  </ul>
+</div>
+
+<!-- MAIN -->
+<div class="main-content">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="dashboard-section">
+  <div class="header">
+    <h1>Welcome Admin 👋</h1>
+    <p>Manage your digital ecosystem with elegance.</p>
+  </div>
+  
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-newspaper"></i></div>
+      <div class="card-info">
+        <h3>Posts</h3>
+        <span id="cPosts">0</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-video"></i></div>
+      <div class="card-info">
+        <h3>Videos</h3>
+        <span id="cVideos">0</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-calendar-alt"></i></div>
+      <div class="card-info">
+        <h3>Events</h3>
+        <span id="cEvents">0</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+      <div class="card-info">
+        <h3>Upcoming</h3>
+        <span id="cUpcoming">0</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div class="card-info">
+        <h3>Training</h3>
+        <span id="cTraining">0</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="card-info">
+        <h3>Work</h3>
+        <span id="cWork">0</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POSTS -->
+<section id="posts">
+  <h2>Add Post</h2>
+  <input id="postTitle" placeholder="Post Title">
+  <textarea id="postContent" placeholder="Post Content"></textarea>
+  <input type="file" onchange="showName(this,'postPath')">
+  <small id="postPath">No file selected</small>
+  <button onclick="addPost()">Add Post</button>
+  <div id="postList"></div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <h2>Add Video</h2>
+  <input id="videoTitle" placeholder="Video Title">
+  <input id="videoUrl" placeholder="Video URL (YouTube/Vimeo)">
+  <textarea id="videoDesc" placeholder="Video Description"></textarea>
+  <button onclick="addVideo()">Add Video</button>
+  <div id="videoList"></div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <h2>Add Event</h2>
+  <input id="eventTitle" placeholder="Event Title">
+  <textarea id="eventDesc" placeholder="Event Details">
+Training with CEO of Genius Talks
+Business & Growth Session
+  </textarea>
+  <input type="date" id="eventDate">
+  <input type="file" onchange="showName(this,'eventPath')">
+  <small id="eventPath">No file selected</small>
+  <button onclick="addEvent()">Add Event</button>
+  <div id="eventList"></div>
+</section>
+
+<!-- UPCOMING EVENTS -->
+<section id="upcoming">
+  <h2>Add Upcoming Event</h2>
+  <input id="upTitle" placeholder="Upcoming Event Title">
+  <textarea id="upDesc" placeholder="Event Description"></textarea>
+  <input type="date" id="upDate">
+  <input type="file" onchange="showName(this,'upPath')">
+  <small id="upPath">No file selected</small>
+  <button onclick="addUpcoming()">Add Upcoming</button>
+  <div id="upList"></div>
+</section>
+
+<!-- TRAINING -->
+<section id="training">
+  <h2>Training with Genius Talks</h2>
+  <input id="trainTitle" placeholder="Training Title">
+  <textarea id="trainDesc" placeholder="Training Details"></textarea>
+  <input type="file" onchange="showName(this,'trainPath')">
+  <small id="trainPath">No file selected</small>
+  <button onclick="addTraining()">Add Training</button>
+  <div id="trainList"></div>
+</section>
+
+
+
+
+<!-- WORK -->
+<section id="work">
+  <h2>Add We Work</h2>
+  <input id="workTitle" placeholder="Work Title">
+  <textarea id="workDesc" placeholder="Work Description"></textarea>
+  <input type="file" onchange="showName(this,'workPath')">
+  <small id="workPath">No file selected</small>
+  <button onclick="addWork()">Add Work</button>
+  <div id="workList"></div>
+</section>
+
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

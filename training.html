@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Details | Binod Sharma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .training-details-page {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .back-nav {
+            margin-bottom: 40px;
+        }
+        .back-nav a {
+            text-decoration: none;
+            color: var(--primary-gold);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        .back-nav a:hover {
+            transform: translateX(-5px);
+        }
+        .course-header {
+            margin-bottom: 60px;
+        }
+        .course-header h1 {
+            font-size: 64px;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+        .course-header p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 800px;
+        }
+        .gallery-section h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+        }
+        .empty-gallery {
+            text-align: center;
+            padding: 100px 0;
+            color: var(--text-muted);
+            background: #f9f9f9;
+            border-radius: 20px;
+            border: 1px dashed #ddd;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h2 class="logo">Binod Sharma</h2>
+        <ul>
+            <li><a href="indext.html">Home</a></li>
+            <li><a href="indext.html#about-ceo">About</a></li>
+            <li><a href="indext.html#projects">Projects</a></li>
+        </ul>
+    </nav>
+
+    <main class="training-details-page">
+        <div class="back-nav">
+            <a href="indext.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+
+        <section class="course-header">
+            <h1 id="course-title">Loading Course...</h1>
+            <p id="course-desc"></p>
+        </section>
+
+        <section class="gallery-section">
+            <h2>Course Gallery & Highlights</h2>
+            <div id="course-gallery" class="gallery-grid">
+                <!-- Dynamic Content -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" style="margin-top: 100px; padding: 60px 20px; background: #1a1a1a; color: #fff; text-align: center;">
+        <p>&copy; 2025 Binod Sharma. All rights reserved.</p>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Initialize the page content
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const courseKey = urlParams.get('course');
+            
+            if (courseKey && trainingData[courseKey]) {
+                const data = trainingData[courseKey];
+                document.getElementById('course-title').innerText = data.title;
+                document.getElementById('course-desc').innerText = data.description;
+                document.title = `${data.title} | Binod Sharma`;
+
+                const gallery = document.getElementById('course-gallery');
+                if (data.images && data.images.length > 0) {
+                    data.images.forEach(src => {
+                        const item = document.createElement('div');
+                        item.className = 'gallery-item';
+                        item.innerHTML = `<img src="${src}" alt="${data.title}">`;
+                        gallery.appendChild(item);
+                    });
+                } else {
+                    gallery.innerHTML = '<div class="empty-gallery"><p>No images available for this course yet.</p></div>';
+                }
+            } else {
+                document.getElementById('course-title').innerText = "Course Not Found";
+                document.getElementById('course-desc').innerText = "The requested course could not be found. Please return to the home page.";
+            }
+        });
+    </script>
+</body>
+</html>
